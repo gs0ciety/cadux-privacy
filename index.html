@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadux — Privacy Policy</title>
+  <meta name="description" content="Privacy policy for Cadux (io.github.gs0ciety.cadux), an independent, GMS-free native Android client for Hermes Agent." />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --badge-bg: #ecfdf5;
+      --badge-text: #065f46;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0e12;
+        --card: #12171e;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #2dd4bf;
+        --badge-bg: #052e2b;
+        --badge-text: #5eead4;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem 1rem 4rem;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2.25rem 2rem;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-top: 0.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 999px;
+      padding: 0.18rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    h2 {
+      margin: 2rem 0 0.65rem;
+      font-size: 1.22rem;
+      color: var(--text);
+      border-left: 3px solid var(--accent);
+      padding-left: 0.65rem;
+    }
+    p, li { color: var(--text); font-size: 0.97rem; }
+    ul { padding-left: 1.35rem; }
+    li { margin-bottom: 0.45rem; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(148, 163, 184, 0.16);
+      padding: 0.12rem 0.36rem;
+      border-radius: 5px;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    a { color: var(--accent); }
+    @media (max-width: 600px) {
+      main { padding: 1.5rem 1.25rem; }
+      h1 { font-size: 1.55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Cadux Privacy Policy</h1>
+      <div class="meta">
+        <span>Effective date: <strong>December 25, 2026</strong></span>
+        <span class="badge">Zero Analytics</span>
+        <span class="badge">GMS-free</span>
+      </div>
+      <p style="margin-top: 1rem; color: var(--muted);">
+        <strong>Cadux</strong> (<code>io.github.gs0ciety.cadux</code>) is an independent, Android-only,
+        GMS-free native client for a <strong>Hermes Agent</strong> server selected and controlled by you.
+      </p>
+    </header>
+
+    <section>
+      <h2>Data Cadux handles</h2>
+      <p>To operate, the app may handle:</p>
+      <ul>
+        <li>the server address (and optional voice gateway URL) you choose;</li>
+        <li>authentication cookies or tokens issued by that server (or Hermes Cloud / Nous Portal when you sign in that way);</li>
+        <li>project, session, prompt, response, tool-status, and transcript data returned by that server; and</li>
+        <li>files or images you explicitly attach for upload to that server.</li>
+      </ul>
+      <p>
+        Connection and session metadata are stored locally on your device, scoped to the normalized server origin,
+        selected profile, and durable session ID. This metadata cache is bounded, expires after 30 days, and may be
+        shown with a cached/offline marker until Hermes reconciles it. Authentication material is stored using
+        Android Keystore-backed Tink encrypted storage, scoped by server origin. Fresh WebSocket tickets remain in memory only.
+      </p>
+      <p>
+        Transcript tails are not stored unless you opt in under Settings. Opted-in transcript tails are encrypted with
+        an Android Keystore-backed Tink key and bounded to 200 messages per session, 128 KiB per message body,
+        100 sessions, and 4 MiB total. Tails associated with an origin are cleared on logout or when that origin is
+        removed; all tails are cleared by the explicit cache control and application data removal. The app never caches
+        access or refresh tokens, tickets, transient runtime IDs, secret input, attachments, or connection strings.
+        Android Auto Backup is disabled.
+      </p>
+      <p>
+        Host-file contents are downloaded only after an explicit preview, play, save, or share action. Save uses
+        Android's user-selected document destination. Share creates a bounded temporary file in app-private cache and
+        exposes only that file through a one-time Android content-URI grant.
+      </p>
+    </section>
+
+    <section>
+      <h2>Demo Mode (offline)</h2>
+      <p>
+        Cadux includes an optional offline <strong>Demo Mode</strong> that runs entirely inside the app using sample
+        in-memory data. It makes zero network requests and stores no personal information.
+      </p>
+    </section>
+
+    <section>
+      <h2>Voice</h2>
+      <ul>
+        <li><strong>Live voice gateway (WebRTC / WebSocket <code>voz.v1</code>):</strong> When you start a live voice session, audio is streamed directly to your configured voice gateway over encrypted WebRTC (DTLS-SRTP media with an ordered <code>voz.v1</code> DataChannel) or, when unavailable, over WebSocket (<code>wss://</code>).</li>
+        <li><strong>On-device turn detection (Smart Turn v3.2):</strong> On the WebSocket fallback path, end-of-turn detection runs 100% on-device using the bundled Smart Turn v3.2 ONNX model.</li>
+        <li><strong>Device dictation:</strong> Uses the Android speech-recognition service configured on your device, under that provider's own policies. Capture starts only when you invoke dictation and grant permission.</li>
+        <li><strong>Server-backed audio routes:</strong> Optional transcription (<code>/api/audio/transcribe</code>) and synthesis (<code>/api/audio/speak</code>, <code>/api/audio/speak-stream</code>) go solely to your configured Hermes server.</li>
+        <li><strong>No voice persistence:</strong> Microphone recordings, in-flight transcripts, and generated speech live in memory or short-lived cache files deleted when finished. They are never written to the offline transcript cache, logs, or notifications.</li>
+        <li><strong>Screen-off continuation (opt-in):</strong> If enabled in Settings, an already-started voice call keeps running behind a non-dismissable notification with a Stop action using Android's microphone foreground service.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Where data goes</h2>
+      <p>
+        Conversation and voice data are sent <strong>only</strong> to the Hermes server and optional voice gateway
+        endpoints you configure (or Hermes Cloud / Nous Portal when you choose that sign-in flow).
+      </p>
+      <p>
+        <strong>Zero analytics, zero GMS, zero Play Services.</strong> Cadux does not include Google Play Services,
+        Google Mobile Services (GMS), analytics, advertising, crash-reporting, tracking, or telemetry SDKs.
+        No data is collected or sold by the developer.
+      </p>
+      <p>
+        Your chosen server's operator and configuration determine how server-side data is processed, retained, logged,
+        and secured.
+      </p>
+    </section>
+
+    <section>
+      <h2>Android permissions</h2>
+      <ul>
+        <li><strong>Internet</strong> — connect to your configured Hermes server and voice gateway.</li>
+        <li><strong>Notifications</strong> — optional alerts for completed turns and requests needing attention, plus the persistent voice-conversation notification.</li>
+        <li><strong>Foreground service / data sync</strong> — maintain visible status while an active started turn is running.</li>
+        <li><strong>Microphone (<code>RECORD_AUDIO</code>)</strong> — voice dictation, live voice calls, and barge-in; used only while active.</li>
+        <li><strong>Audio settings (<code>MODIFY_AUDIO_SETTINGS</code>)</strong> — configure <code>MODE_IN_COMMUNICATION</code> audio routing and hardware echo cancellation / noise suppression.</li>
+        <li><strong>Foreground service / microphone &amp; wake lock</strong> — only for opt-in screen-off voice continuation.</li>
+      </ul>
+      <p>
+        Cadux does <strong>not</strong> request location, contacts, camera, or storage-wide file permissions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Security &amp; updates</h2>
+      <p>
+        Cleartext HTTP traffic is disabled by default via Android's network security configuration
+        (<code>cleartextTrafficPermitted="false"</code>). Credentials and cached metadata are isolated per server origin.
+      </p>
+      <p>
+        Material updates to this policy will be published at this URL and recorded in the app's repository history.
+      </p>
+    </section>
+
+    <footer>
+      <strong>Cadux</strong> · Package <code>io.github.gs0ciety.cadux</code> · Published by <code>gs0ciety</code><br />
+      No third-party trackers, fonts, cookies, or scripts are loaded by this page.
+    </footer>
+  </main>
+</body>
+</html>
